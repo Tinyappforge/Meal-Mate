@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mealmate.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.mealmate.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Keep the bundled page in sync with app/index.html on every build,
+// including builds started from Android Studio.
+def syncWebApp = tasks.register('syncWebApp', Copy) {
+    from(rootProject.file('../app')) {
+        include 'index.html'
+        include 'models/**'
+    }
+    into layout.projectDirectory.dir('src/main/assets')
+}
+
+tasks.named('preBuild').configure {
+    dependsOn syncWebApp
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn(syncWebApp)
+    }
+}

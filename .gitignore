@@ -1,0 +1,15 @@
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+
+# Copied from app/ on every build by Gradle and scripts/build-apk.sh
+android/app/src/main/assets/
+
+# Build output from scripts/build-apk.sh
+files/
+
+# Local files
+*.iml
+.idea/
+.DS_Store
