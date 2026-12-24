@@ -33,8 +33,7 @@ jobs:
           git config user.email "jolic22202@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Add Meal Mate APK, photo AI model, screenshots and source code" -m "🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Add Meal Mate APK, photo AI model, screenshots and source code" -m "Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git push origin HEAD:main
 
       - name: Publish download release
